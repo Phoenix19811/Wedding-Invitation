@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a1019">
+<title>A Royal Wedding Invitation</title>
+<style>
+:root{--wine:#4a1019;--deep:#26080e;--gold:#d8b56a;--cream:#fff5df;--muted:#e8d7b5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--cream);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit}
+.hero.leaving{opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .55s ease,transform .55s ease}
+.hero.gone{display:none}
+.hero{min-height:100svh;display:grid;place-items:center;padding:28px 18px;text-align:center;background:radial-gradient(ellipse at center,#70232d 0,#3b0c15 58%,#1d060b 100%);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d8b56a55;font-size:clamp(150px,35vw,360px);pointer-events:none}
+.hero:before{top:-75px;left:-70px}.hero:after{bottom:-115px;right:-55px}
+.hero-inner{width:min(100%,520px);position:relative;z-index:1}
+.kicker{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:11px Arial,sans-serif}
+h1{font-size:clamp(42px,12vw,68px);font-weight:400;line-height:1.02;margin:22px 0 12px}
+.amp{color:var(--gold);font-style:italic}
+.subtitle{color:var(--muted);font-size:16px;line-height:1.7}
+.gold-line{width:92px;height:1px;background:var(--gold);margin:24px auto}
+.open-btn,.action{border:1px solid var(--gold);background:transparent;color:var(--cream);padding:14px 22px;letter-spacing:.12em;text-transform:uppercase;font:11px Arial,sans-serif;cursor:pointer;transition:.25s}
+.open-btn:hover,.action:hover{background:var(--gold);color:var(--deep)}
+.envelope{display:block;margin:30px auto 24px;padding:0;border:0;width:min(280px,75vw);height:170px;position:relative;cursor:pointer;background:transparent;filter:drop-shadow(0 12px 20px #0007);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.env-back{position:absolute;inset:0;background:#d7b978;border:1px solid #f1d99b}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f3dfad,#c9a65e);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-flap{position:absolute;inset:0;background:#e8ce91;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s ease;z-index:2}
+.seal{position:absolute;z-index:3;left:50%;top:55%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#8c2630;color:#f5d994;border:2px solid #d8b56a;font-size:20px;transition:opacity .3s}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+main{display:none}.revealed main{display:block}
+section{padding:68px 20px;text-align:center}
+.section-inner{max-width:680px;margin:auto}
+.section-kicker{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(30px,8vw,43px);font-weight:400;margin:13px 0 18px}
+.copy{color:var(--muted);font-size:16px;line-height:1.8}
+.names{font-size:clamp(34px,9vw,54px);line-height:1.25}
+.names span{display:block;color:var(--gold);font-style:italic;font-size:.7em;margin:5px}
+.panel{border:1px solid #d8b56a66;padding:26px 18px;background:linear-gradient(145deg,#4b111b,#2d0910);margin:28px auto;max-width:540px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.photo{aspect-ratio:4/5;background:linear-gradient(135deg,#6a2930,#2a0a10);border:1px solid #d8b56a66;display:grid;place-items:center;color:#f2dcae;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo span{font:11px Arial,sans-serif;letter-spacing:.08em;padding:10px}
+.events{display:grid;gap:14px;text-align:left;margin:28px auto;max-width:540px}
+.event{border-left:1px solid var(--gold);padding:4px 0 8px 18px}
+.event time{font:10px Arial,sans-serif;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}
+.event h3{font-size:22px;font-weight:400;margin:6px 0}
+.event p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+footer{padding:35px 20px 55px;text-align:center;color:var(--muted);font-size:13px;background:#1b050a}
+.music{position:fixed;right:16px;bottom:16px;z-index:5;border:1px solid var(--gold);background:#3c0c15;color:var(--cream);border-radius:50px;padding:12px 15px;font:11px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 4px 18px #0007}
+.note{font:12px Arial,sans-serif;color:#d9c59b;line-height:1.6;margin-top:18px}
+@media(min-width:600px){.gallery{grid-template-columns:repeat(3,1fr)}section{padding:86px 24px}}
+</style>
+</head>
+<body>
+<div class="hero" id="cover">
+  <div class="hero-inner">
+    <div class="kicker">Together with their families</div>
+    <h1>A Celebration<br>of <span class="amp">Love</span></h1>
+    <div class="gold-line"></div>
+    <p class="subtitle">You are cordially invited to celebrate<br>the wedding of</p>
+    <button class="envelope" id="envelope" type="button" aria-label="Open wedding invitation">
+      <span class="env-back"></span><span class="env-front"></span><span class="env-flap"></span><span class="seal">✦</span>
+    </button>
+    <button class="open-btn" id="openBtn">Open invitation</button>
+    <p class="note">Tap the envelope to reveal the invitation</p>
+  </div>
+</div>
+
+<main id="invitation">
+  <section>
+    <div class="section-inner">
+      <div class="section-kicker">With the blessings of our families</div>
+      <h2 class="names">Sanket Mhaske <span>&amp;</span> Shraddha Dhole</h2>
+      <p class="copy">Request the pleasure of your company as we begin our forever.<br>Join us for a celebration filled with joy, traditions and love.</p>
+      <div class="gold-line"></div>
+      <div class="panel">
+        <div class="section-kicker">The wedding celebration</div>
+        <h2>Sunday, 21 February 2027</h2>
+        <p class="copy">Time to be announced<br>Venue to be announced, City to be announced</p>
+        <p class="note">Venue, city and ceremony time will be added when confirmed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff5df;color:#3a1116">
+    <div class="section-inner">
+      <div class="section-kicker" style="color:#956b2c">A glimpse of our story</div>
+      <h2>Our Moments</h2>
+      <p class="copy" style="color:#65434a">A few memories close to our hearts.</p>
+      <div class="gallery">
+        <div class="photo"><span>PHOTO 1<br>Replace with your image</span></div>
+        <div class="photo"><span>PHOTO 2<br>Replace with your image</span></div>
+        <div class="photo"><span>PHOTO 3<br>Replace with your image</span></div>
+        <div class="photo"><span>PHOTO 4<br>Replace with your image</span></div>
+      </div>
+      <p class="note" style="color:#765b4c">To add photos, replace each photo placeholder with: &lt;img src="images/photo1.jpg" alt="Our photo"&gt;</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-inner">
+      <div class="section-kicker">Save the celebrations</div>
+      <h2>Wedding Events</h2>
+      <p class="copy">We would be delighted to have you with us for every occasion.</p>
+      <div class="events">
+        <article class="event"><time>Date and time to be announced</time><h3>Mehendi</h3><p>An evening of colour, music and celebration.</p></article>
+        <article class="event"><time>Date and time to be announced</time><h3>Haldi</h3><p>A joyful morning surrounded by family and blessings.</p></article>
+        <article class="event"><time>Sunday · 21 February 2027 · Time to be announced</time><h3>Wedding Ceremony</h3><p>The moment we begin our forever. Dinner to follow.</p></article>
+      </div>
+      <p class="note">Mehendi and Haldi dates and all event times can be updated once confirmed.</p>
+    </div>
+  </section>
+  <footer>
+    <div class="gold-line"></div>
+    With love and gratitude, we look forward to celebrating with you.<br><br>
+    <span style="color:var(--gold)">Sanket Mhaske &amp; Shraddha Dhole</span>
+  </footer>
+</main>
+
+<button class="music" id="musicBtn" hidden>♫ Play music</button>
+<audio id="bgMusic" loop preload="none"><source src="music.mp3" type="audio/mpeg"></audio>
+<script>
+const envelope=document.getElementById('envelope');
+const openBtn=document.getElementById('openBtn');
+const cover=document.getElementById('cover');
+const musicBtn=document.getElementById('musicBtn');
+const music=document.getElementById('bgMusic');
+function openInvite(){
+  if(document.body.classList.contains('revealed')) return;
+  envelope.classList.add('open');
+  document.body.classList.add('revealed');
+  musicBtn.hidden=false;
+
+  // Let the envelope animation finish, then remove the cover entirely.
+  window.setTimeout(()=>{
+    cover.classList.add('leaving');
+    window.setTimeout(()=>{
+      cover.classList.add('gone');
+      window.scrollTo({top:0,behavior:'smooth'});
+    },560);
+  },650);
+}
+envelope.addEventListener('click',openInvite);
+openBtn.addEventListener('click',openInvite);
+musicBtn.addEventListener('click',async()=>{
+  if(music.paused){
+    try{await music.play();musicBtn.textContent='♫ Pause music';}
+    catch(e){musicBtn.textContent='Add music.mp3';}
+  }else{music.pause();musicBtn.textContent='♫ Play music';}
+});
+</script>
+</body>
+</html>
